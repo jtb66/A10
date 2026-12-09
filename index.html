@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Cookie Demo</title>
+</head>
+<body>
+	<main>
+		<h1>Cookie Demo</h1>
+		<p id="saved-color">No favorite color saved.</p>
+	</main>
+	<footer>
+		<p>&copy; Jamon Bailey, November 17, 2026</p>
+	</footer>
+	<script>
+		const cookieName = "a10FavoriteColor=";
+		let color = "";
+
+		for (const cookie of document.cookie.split(";")) {
+			const entry = cookie.trim();
+			if (entry.startsWith(cookieName)) {
+				color = decodeURIComponent(entry.slice(cookieName.length));
+				break;
+			}
+		}
+
+		if (color === "") {
+			const answer = prompt("What is your favorite color?");
+			if (answer !== null && answer.trim() !== "") {
+				color = answer.trim();
+				document.cookie = cookieName + encodeURIComponent(color);
+			}
+		}
+
+		if (color !== "") {
+			document.getElementById("saved-color").textContent = "Your favorite color is " + color + ".";
+		}
+	</script>
+</body>
+</html>
